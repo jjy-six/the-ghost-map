@@ -1,0 +1,17 @@
+/ORIGINAL_SHA256SUMS.txt
+/tests/
+/docs/TEST_REPORT.md
+/docs/PHASE_4D_DEPLOYMENT_ACCEPTANCE.md
+/backup/
+/data/raw/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.venv/
+.env
+.env.*
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

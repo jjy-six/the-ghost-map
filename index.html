@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE GHOST MAP · 1854 Soho</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="./css/map.css">
+<script defer src="./vendor/leaflet/leaflet.js"></script>
+<script type="module" src="./js/map.js"></script>
+</head>
+<body>
+<header class="mast shell"><a class="brand" href="#opening">THE GHOST MAP</a><nav aria-label="章节"><a href="#map-section">交互地图</a><a href="#distribution">空间分布</a><a href="#evidence">证据与结论</a></nav></header>
+<main class="shell">
+<section id="opening" class="opening">
+  <div><p class="eyebrow">LONDON · SOHO · 1854</p>
+  <h1>THE GHOST<br>MAP</h1>
+  <p class="subtitle" lang="en">John Snow’s 1854 Cholera Investigation in Soho, London</p>
+  <p class="intro">1854 年，伦敦 Soho 暴发霍乱。医生 John Snow 走访死者家属、调查取水来源，并在翌年出版的著作中用地图呈现死亡记录和水泵位置。</p>
+  <p class="question">死亡记录在街道上如何分布？把这些地点与水泵并置，能看出什么？</p>
+  <a class="entry" href="#map-section">查看交互地图 <span aria-hidden="true">↓</span></a></div>
+  <figure class="archive"><a href="https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b"><img src="./data/wellcome-L0063431.jpg" width="1200" height="1151" alt="John Snow 1855 年地图扫描，显示 Soho 的街道及沿街排列的死亡记号"></a><figcaption>John Snow，1855 年著作附图 · Wellcome Collection · Public Domain Mark。此图供史料对读。</figcaption></figure>
+</section>
+<dl id="inventory" class="inventory" aria-label="SnowData 数据覆盖"><div><dt>死亡地点记录</dt><dd id="total-places">—</dd></div><div><dt>记录死亡人数</dt><dd id="total-deaths">—</dd></div><div><dt>水泵位置</dt><dd id="total-pumps">—</dd></div><div><dt>道路记录</dt><dd id="total-streets">—</dd></div></dl>
+<section id="map-section" class="chapter">
+  <p class="eyebrow">INTERACTIVE MAP</p><h2>沿街查看死亡记录与水泵</h2>
+  <p>圆面积表示该地点记录的死亡人数。选择地图符号可查看原始记录。道路图层显示端点可区分的路段。</p>
+  <div class="map-layout">
+    <div class="map-column"><div id="map" aria-label="1854 年 Soho 死亡地点、水泵和道路地图"></div>
+    <div class="detail"><h3>选中要素详情</h3><div id="details" aria-live="polite">尚未选择地图要素。</div></div></div>
+    <aside class="controls"><fieldset id="controls" disabled><legend>地图图层</legend>
+      <label><input type="checkbox" data-layer="deaths" checked><i class="dot"></i> 死亡地点</label>
+      <label><input type="checkbox" data-layer="pumps" checked><i class="pump-key"></i> 水泵</label>
+      <label><input type="checkbox" data-layer="streets" checked><i class="street-key"></i> 道路</label>
+      <div class="filters"><h3>每个地点记录的死亡人数</h3>
+      <div class="ranges"><label>至少（例）<select id="min"></select></label><label>至多（例）<select id="max"></select></label></div>
+      <div id="results" class="results" role="status" aria-atomic="true"></div>
+      <div class="actions"><button type="button" id="clear">清除筛选</button><button type="button" id="reset">恢复初始视图</button></div>
+      <button type="button" id="touch-pan" hidden aria-pressed="false">开启触屏拖动</button></div>
+    </fieldset><p id="status" role="status">正在读取 SnowData。</p></aside>
+  </div>
+</section>
+<section id="distribution" class="chapter story"><div><p class="eyebrow">SPATIAL DISTRIBUTION</p><h2>每个地点记录了多少人？</h2><p>下图按单个地点的死亡人数分组。条长表示拥有该记录人数的地点数。选择一组可在地图上查看对应地点。</p></div><div id="histogram" aria-label="各记录死亡人数对应的地点数量"></div></section>
+<section id="history" class="chapter story"><div><p class="eyebrow">HISTORICAL CONTEXT</p><h2>历史地图与现代数字化</h2></div><div><p>Snow 在 1855 年出版的著作中展示了 1854 年 Soho 调查地图。本站地图使用 Niamh Mimnagh 从原图配准、数字化并于 2025 年发布的 SnowData 1.0.0。道路是数字化的历史路段；水泵按该数据集的原始 ID 展示。</p><p>历史扫描供对读，交互地图以 SnowData 道路为地理背景。图中的死亡地点数、Count 合计、水泵数和道路记录数都以当前数据为范围。</p></div></section>
+<section id="evidence" class="chapter story"><div><p class="eyebrow">EVIDENCE &amp; CONCLUSION</p><h2>地图如何帮助调查？</h2></div><div><p>Snow 将死亡地点与公共水泵并置，再以走访调查取水习惯。原著还记载了邻近救济院使用自有水源，以及疫情在拆除 Broad Street 水泵手柄之前已经回落。</p><p>空间邻近可以提出值得调查的线索。实际取水需结合走访记录；仅凭此地图无法确定个人暴露、死亡率或停用水泵的独立影响。</p><ul><li><a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_39">Snow 原著调查经过，第 39–45 页</a></li><li><a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_49">原著表 I 及解释，第 49–52 页</a></li><li><a href="https://cran.r-project.org/web/packages/SnowData/index.html">SnowData 1.0.0 · CRAN</a> · <a href="./data/COPYING">数据 GPL-3 许可证</a></li></ul></div></section>
+</main>
+<footer class="shell mast"><a class="brand" href="#opening">THE GHOST MAP</a><span>Soho · 历史地图课程项目</span></footer>
+</body></html>
