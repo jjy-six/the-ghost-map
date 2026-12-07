@@ -19,9 +19,19 @@
 | 水泵 | 13 座，使用源数据 ID |
 | 道路 | 436 条源记录，绘制 435 条。ID 425 的源端点重合，保留记录及属性，几何记为空 |
 
-SnowData 1.0.0 由 Niamh Mimnagh 经 CRAN 发布（2025），根据 John Snow 1855 年出版的附图整理 1854 年事件。GeoJSON 从 OSGB36 英国国家格网转换为 WGS84。归档、说明及数据许可证在 `data/`。 [CRAN 数据页](https://cran.r-project.org/web/packages/SnowData/index.html) · [数据字典、出处与转换说明](data/README.md) · [GPL-3 数据许可](data/COPYING)
+## Project Source Code License
 
-封面影像为 Wellcome Collection 的 John Snow 1855 年图像，馆藏条目 scxxxa5b，Public Domain Mark。Leaflet 1.9.4 随站提供，采用 BSD 2-Clause。 [馆藏与权利](https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b) · [Leaflet 许可证](vendor/leaflet/LICENSE)
+项目自行编写的 HTML、CSS、JavaScript 和 Python 数据转换脚本采用 MIT，版权为 Copyright (c) 2026 Six。授权范围限这些原创代码。 [MIT 许可证](LICENSE)
+
+## Third-party Data and Software Licenses
+
+SnowData 1.0.0 及其 GeoJSON 派生数据采用 GPL-3。随站提供的 Leaflet 1.9.4 采用 BSD 2-Clause。Wellcome 馆藏扫描标有 Public Domain Mark 1.0。各资源沿用原有条款或权利标识。 [第三方声明](THIRD_PARTY_NOTICES.md) · [GPL-3 数据许可](data/COPYING) · [Leaflet 许可证](vendor/leaflet/LICENSE)
+
+## Data Attribution
+
+SnowData 1.0.0 由 Niamh Mimnagh 经 CRAN 发布（2025），根据 John Snow 1855 年出版的附图整理 1854 年事件。GeoJSON 从 OSGB36 英国国家格网转换为 WGS84。 [CRAN 数据页](https://cran.r-project.org/web/packages/SnowData/index.html) · [数据字典、出处与转换说明](data/README.md)
+
+封面影像为 Wellcome Collection 的 John Snow 1855 年图像，馆藏条目 scxxxa5b。 [馆藏与权利](https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b)
 
 ## 技术与本地运行
 
@@ -40,8 +50,8 @@ python -m pip install -r scripts/requirements.txt
 python -B scripts/convert.py --archive data/source/SnowData_1.0.0.tar.gz
 ```
 
-转换脚本核验官方源包 SHA-256、表结构、记录和几何。发布文件及校验记录见 [RELEASE_SHA256SUMS.txt](RELEASE_SHA256SUMS.txt)。
+转换脚本核验官方源包 SHA-256、表结构、记录和几何。初始发布基准提交 `cfe10c9` 的校验记录见 [RELEASE_SHA256SUMS.txt](RELEASE_SHA256SUMS.txt)。
 
 ## 作者
 
-作者、学号与 GitHub 账号由项目作者补充。网页源码的开源许可证待作者确认，第三方软件及数据继续适用各自的许可证。
+作者、学号与 GitHub 账号由项目作者补充。
