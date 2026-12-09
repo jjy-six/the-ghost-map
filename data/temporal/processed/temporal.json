@@ -1,0 +1,333 @@
+{
+  "daily": [
+    {
+      "date": "1854-08-19",
+      "fatal_attacks": 1,
+      "deaths": 1,
+      "cumulative_fatal_attacks": 1,
+      "cumulative_deaths": 1
+    },
+    {
+      "date": "1854-08-20",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 2,
+      "cumulative_deaths": 1
+    },
+    {
+      "date": "1854-08-21",
+      "fatal_attacks": 1,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 3,
+      "cumulative_deaths": 3
+    },
+    {
+      "date": "1854-08-22",
+      "fatal_attacks": 0,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 3,
+      "cumulative_deaths": 3
+    },
+    {
+      "date": "1854-08-23",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 4,
+      "cumulative_deaths": 3
+    },
+    {
+      "date": "1854-08-24",
+      "fatal_attacks": 1,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 5,
+      "cumulative_deaths": 5
+    },
+    {
+      "date": "1854-08-25",
+      "fatal_attacks": 0,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 5,
+      "cumulative_deaths": 5
+    },
+    {
+      "date": "1854-08-26",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 6,
+      "cumulative_deaths": 5
+    },
+    {
+      "date": "1854-08-27",
+      "fatal_attacks": 1,
+      "deaths": 1,
+      "cumulative_fatal_attacks": 7,
+      "cumulative_deaths": 6
+    },
+    {
+      "date": "1854-08-28",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 8,
+      "cumulative_deaths": 6
+    },
+    {
+      "date": "1854-08-29",
+      "fatal_attacks": 1,
+      "deaths": 1,
+      "cumulative_fatal_attacks": 9,
+      "cumulative_deaths": 7
+    },
+    {
+      "date": "1854-08-30",
+      "fatal_attacks": 8,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 17,
+      "cumulative_deaths": 9
+    },
+    {
+      "date": "1854-08-31",
+      "fatal_attacks": 56,
+      "deaths": 3,
+      "cumulative_fatal_attacks": 73,
+      "cumulative_deaths": 12
+    },
+    {
+      "date": "1854-09-01",
+      "fatal_attacks": 143,
+      "deaths": 70,
+      "cumulative_fatal_attacks": 216,
+      "cumulative_deaths": 82
+    },
+    {
+      "date": "1854-09-02",
+      "fatal_attacks": 116,
+      "deaths": 127,
+      "cumulative_fatal_attacks": 332,
+      "cumulative_deaths": 209
+    },
+    {
+      "date": "1854-09-03",
+      "fatal_attacks": 54,
+      "deaths": 76,
+      "cumulative_fatal_attacks": 386,
+      "cumulative_deaths": 285
+    },
+    {
+      "date": "1854-09-04",
+      "fatal_attacks": 46,
+      "deaths": 71,
+      "cumulative_fatal_attacks": 432,
+      "cumulative_deaths": 356
+    },
+    {
+      "date": "1854-09-05",
+      "fatal_attacks": 36,
+      "deaths": 45,
+      "cumulative_fatal_attacks": 468,
+      "cumulative_deaths": 401
+    },
+    {
+      "date": "1854-09-06",
+      "fatal_attacks": 20,
+      "deaths": 37,
+      "cumulative_fatal_attacks": 488,
+      "cumulative_deaths": 438
+    },
+    {
+      "date": "1854-09-07",
+      "fatal_attacks": 28,
+      "deaths": 32,
+      "cumulative_fatal_attacks": 516,
+      "cumulative_deaths": 470
+    },
+    {
+      "date": "1854-09-08",
+      "fatal_attacks": 12,
+      "deaths": 30,
+      "cumulative_fatal_attacks": 528,
+      "cumulative_deaths": 500
+    },
+    {
+      "date": "1854-09-09",
+      "fatal_attacks": 11,
+      "deaths": 24,
+      "cumulative_fatal_attacks": 539,
+      "cumulative_deaths": 524
+    },
+    {
+      "date": "1854-09-10",
+      "fatal_attacks": 5,
+      "deaths": 18,
+      "cumulative_fatal_attacks": 544,
+      "cumulative_deaths": 542
+    },
+    {
+      "date": "1854-09-11",
+      "fatal_attacks": 5,
+      "deaths": 15,
+      "cumulative_fatal_attacks": 549,
+      "cumulative_deaths": 557
+    },
+    {
+      "date": "1854-09-12",
+      "fatal_attacks": 1,
+      "deaths": 6,
+      "cumulative_fatal_attacks": 550,
+      "cumulative_deaths": 563
+    },
+    {
+      "date": "1854-09-13",
+      "fatal_attacks": 3,
+      "deaths": 13,
+      "cumulative_fatal_attacks": 553,
+      "cumulative_deaths": 576
+    },
+    {
+      "date": "1854-09-14",
+      "fatal_attacks": 0,
+      "deaths": 6,
+      "cumulative_fatal_attacks": 553,
+      "cumulative_deaths": 582
+    },
+    {
+      "date": "1854-09-15",
+      "fatal_attacks": 1,
+      "deaths": 8,
+      "cumulative_fatal_attacks": 554,
+      "cumulative_deaths": 590
+    },
+    {
+      "date": "1854-09-16",
+      "fatal_attacks": 4,
+      "deaths": 6,
+      "cumulative_fatal_attacks": 558,
+      "cumulative_deaths": 596
+    },
+    {
+      "date": "1854-09-17",
+      "fatal_attacks": 2,
+      "deaths": 5,
+      "cumulative_fatal_attacks": 560,
+      "cumulative_deaths": 601
+    },
+    {
+      "date": "1854-09-18",
+      "fatal_attacks": 3,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 563,
+      "cumulative_deaths": 603
+    },
+    {
+      "date": "1854-09-19",
+      "fatal_attacks": 0,
+      "deaths": 3,
+      "cumulative_fatal_attacks": 563,
+      "cumulative_deaths": 606
+    },
+    {
+      "date": "1854-09-20",
+      "fatal_attacks": 0,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 563,
+      "cumulative_deaths": 606
+    },
+    {
+      "date": "1854-09-21",
+      "fatal_attacks": 2,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 565,
+      "cumulative_deaths": 606
+    },
+    {
+      "date": "1854-09-22",
+      "fatal_attacks": 1,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 566,
+      "cumulative_deaths": 608
+    },
+    {
+      "date": "1854-09-23",
+      "fatal_attacks": 1,
+      "deaths": 3,
+      "cumulative_fatal_attacks": 567,
+      "cumulative_deaths": 611
+    },
+    {
+      "date": "1854-09-24",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 568,
+      "cumulative_deaths": 611
+    },
+    {
+      "date": "1854-09-25",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 569,
+      "cumulative_deaths": 611
+    },
+    {
+      "date": "1854-09-26",
+      "fatal_attacks": 1,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 570,
+      "cumulative_deaths": 613
+    },
+    {
+      "date": "1854-09-27",
+      "fatal_attacks": 1,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 571,
+      "cumulative_deaths": 613
+    },
+    {
+      "date": "1854-09-28",
+      "fatal_attacks": 0,
+      "deaths": 2,
+      "cumulative_fatal_attacks": 571,
+      "cumulative_deaths": 615
+    },
+    {
+      "date": "1854-09-29",
+      "fatal_attacks": 0,
+      "deaths": 1,
+      "cumulative_fatal_attacks": 571,
+      "cumulative_deaths": 616
+    },
+    {
+      "date": "1854-09-30",
+      "fatal_attacks": 0,
+      "deaths": 0,
+      "cumulative_fatal_attacks": 571,
+      "cumulative_deaths": 616
+    }
+  ],
+  "summary": {
+    "start": "1854-08-19",
+    "end": "1854-09-30",
+    "days": 43,
+    "unknown_attack_dates": 45,
+    "totals": {
+      "fatal_attacks": 571,
+      "deaths": 616
+    },
+    "printed_totals": {
+      "fatal_attacks": 616,
+      "deaths": 616
+    },
+    "peaks": {
+      "fatal_attacks": {
+        "value": 143,
+        "dates": [
+          "1854-09-01"
+        ]
+      },
+      "deaths": {
+        "value": 127,
+        "dates": [
+          "1854-09-02"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+.temporal-controls, .temporal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.temporal-controls { margin: 0; border: 0; padding: 0; min-inline-size: 0; }
+.temporal-legend { flex-basis: 100%; }
+.temporal-swatch { display: inline-block; width: 1.15rem; vertical-align: middle; margin: 0 .35rem; border-top: 3px solid var(--series-color); }
+.temporal-swatch.deaths { border-top-style: dashed; }
+#temporal .fatal_attacks { --series-color: var(--red); }
+#temporal .deaths { --series-color: var(--blue); }
+.temporal-figure { margin: 1rem 0; }
+.temporal-figure figcaption, .temporal-figure label { font-size: .85rem; }
+#temporal-chart { display: block; width: 100%; height: 258px; }
+#temporal-chart text { fill: var(--muted); font-size: 12px; }
+.temporal-grid { stroke: var(--line); }
+.temporal-marker { stroke: var(--muted); stroke-dasharray: 2 3; pointer-events: none; }
+.temporal-line { fill: none; stroke: var(--series-color); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.temporal-line.deaths { stroke-dasharray: 5 4; }
+.temporal-point { fill: var(--series-color); }
+.temporal-readout { display: block; margin-top: .5rem; font-size: .87rem; font-variant-numeric: tabular-nums; }
+
+.temporal-event-marker { cursor: pointer; }
+.temporal-event-marker line { stroke: var(--archive); stroke-dasharray: 4 4; pointer-events: none; }
+.temporal-event-marker rect { fill: var(--paper); stroke: var(--muted); }
+.temporal-event-marker text { pointer-events: none; }
+.temporal-event-marker:focus-visible rect,
+.temporal-event-marker:hover rect,
+.temporal-event-marker[aria-pressed="true"] rect { stroke: var(--ink); stroke-width: 2; }
+.temporal-events { border-top: 1px solid var(--line); margin-top: 1rem; }
+.temporal-events ol { padding-inline-start: 1.4rem; }
+.temporal-events li { padding-block: .35rem; }
+.temporal-events li p, .temporal-event-detail p { margin: .25rem 0; }
+.temporal-events li button { text-align: start; }
+.temporal-events li button[aria-pressed="true"] { background: #e8ded0; }
+.temporal-event-detail { border-inline-start: 2px solid var(--archive); padding-inline-start: .75rem; }

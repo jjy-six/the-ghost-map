@@ -1,5 +1,11 @@
 /ORIGINAL_SHA256SUMS.txt
-/tests/
+/tests/*
+!/tests/verify-kde.py
+!/tests/verify-water.py
+!/tests/verify_temporal.py
+!/tests/verify_snowdata.py
+/docs/*_BASELINE.zip
+/docs/PHASE_5G*_*.md
 /docs/TEST_REPORT.md
 /docs/PHASE_4D_DEPLOYMENT_ACCEPTANCE.md
 /backup/

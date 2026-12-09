@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnowData KDE · 数据出处与复现 | THE GHOST MAP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/map.css">
+<link rel="stylesheet" href="../css/reading.css">
+</head>
+<body>
+<header class="mast reading">
+  <a class="brand" href="../index.html">THE GHOST MAP</a>
+  <a href="../index.html#kde">返回原网页章节</a>
+</header>
+<main class="reading">
+  <p class="eyebrow" lang="en">Spatial Distribution</p>
+  <p class="control-note">从主网页打开后，切回原标签页即可继续使用原地图状态。</p>
+  <article>
+<h1 id="snowdata-kde">SnowData KDE · 数据出处与复现</h1>
+<p>本目录由公开版的 <a href="snowdata-sources.html">SnowData 1.0.0 数据</a> 派生，沿用 <a href="../data/COPYING">GPL-3</a>。保留原作者 Niamh Mimnagh、CRAN 官方源包及转换说明。每种权重都使用全部 317 地点，Count 合计 573。地图筛选只过滤点图层。</p>
+<ul>
+<li><code>parameters.json</code> 记录原始数据 SHA-256（统一 LF）、投影操作、统一范围、网格、参数、峰值及区域比较。</li>
+<li><code>grid_27700.npz</code> 包含六个 float64 强度数组。轴 <code>easting</code> 为西向东的格网中心，<code>northing</code> 为北向南中心，顺序为 <code>[northing, easting]</code>，单位 5 米一格。数值单位为地点／km²或例记录死亡／km²。包含积分用的外扩范围。</li>
+<li>六张 WebP 采用 Web Mercator 像素格，使用米制坐标处的核强度直接着色，图上裁剪到分析范围。每种权重在不同带宽下共用色阶上限；透明度编码采用平方根函数。</li>
+<li><code>sensitivity.csv</code> 提供六组峰值坐标、强度、半峰区域及复核量。高值范围为每个场自身峰值的 50% 以上（含等值）；连续分区采用格网 8 邻接。</li>
+<li>运行 <code>python -B scripts/build_kde.py</code> 重新生成，再运行 <code>python -B tests/verify-kde.py</code> 独立验证。依赖见 <code>scripts/kde-requirements.txt</code>。</li>
+</ul>
+<p>历史背景为 1854 年 Soho 疫情。KDE 是既有记录的空间强度估计，缺少人口和暴露分母。</p>
+  </article>
+
+</main>
+</body>
+</html>

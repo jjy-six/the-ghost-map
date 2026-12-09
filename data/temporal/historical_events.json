@@ -1,0 +1,29 @@
+[
+  {
+    "event_id": "water-examination",
+    "date": "1854-09-03",
+    "title": "Snow 检查 Broad Street 水泵的水",
+    "description": "Snow 记载当晚检查了泵水，目视所见的有机杂质很少，当时仍对污染判断持保留态度。",
+    "source": "Snow（1855），第 39 页",
+    "source_url": "https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_39",
+    "date_precision": "day"
+  },
+  {
+    "event_id": "parish-report",
+    "date": "1854-09-07",
+    "title": "Snow 向 St James 教区主管机构报告调查",
+    "description": "Snow 当晚与教区的 Board of Guardians 会面，向他们陈述调查情况。",
+    "source": "Snow（1855），第 40 页",
+    "source_url": "https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_40",
+    "date_precision": "day"
+  },
+  {
+    "event_id": "pump-handle",
+    "date": "1854-09-08",
+    "title": "Broad Street 水泵手柄拆除",
+    "description": "Snow 记载手柄在报告次日拆除，并在讨论表 I 时明确写出 9 月 8 日。",
+    "source": "Snow（1855），第 40、51 页",
+    "source_url": "https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_51",
+    "date_precision": "day"
+  }
+]

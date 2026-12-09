@@ -9,41 +9,285 @@
 <link rel="stylesheet" href="./css/map.css">
 <script defer src="./vendor/leaflet/leaflet.js"></script>
 <script type="module" src="./js/map.js"></script>
+<link rel="stylesheet" href="./css/temporal.css">
+<script type="module" src="./js/temporal.js"></script>
 </head>
 <body>
-<header class="mast shell"><a class="brand" href="#opening">THE GHOST MAP</a><nav aria-label="章节"><a href="#map-section">交互地图</a><a href="#distribution">空间分布</a><a href="#evidence">证据与结论</a></nav></header>
+<header class="mast shell"><a class="brand" href="#opening">THE GHOST MAP</a><nav aria-label="章节"><a href="#map-section">交互地图</a><a href="#distribution">空间分布</a><a href="#water">供水设施</a><a href="#temporal">时间变化</a><a href="#evidence">证据与结论</a></nav></header>
 <main class="shell">
-<section id="opening" class="opening">
+<section id="opening" class="opening" aria-labelledby="page-title">
+  <div class="opening-grid">
   <div><p class="eyebrow">LONDON · SOHO · 1854</p>
-  <h1>THE GHOST<br>MAP</h1>
+  <h1 id="page-title">THE GHOST<br>MAP</h1>
   <p class="subtitle" lang="en">John Snow’s 1854 Cholera Investigation in Soho, London</p>
   <p class="intro">1854 年，伦敦 Soho 暴发霍乱。医生 John Snow 走访死者家属、调查取水来源，并在翌年出版的著作中用地图呈现死亡记录和水泵位置。</p>
   <p class="question">死亡记录在街道上如何分布？把这些地点与水泵并置，能看出什么？</p>
   <a class="entry" href="#map-section">查看交互地图 <span aria-hidden="true">↓</span></a></div>
-  <figure class="archive"><a href="https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b"><img src="./data/wellcome-L0063431.jpg" width="1200" height="1151" alt="John Snow 1855 年地图扫描，显示 Soho 的街道及沿街排列的死亡记号"></a><figcaption>John Snow，1855 年著作附图 · Wellcome Collection · Public Domain Mark。此图供史料对读。</figcaption></figure>
-</section>
+  <figure class="archive"><a class="cover-paper" href="https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b"><img src="./data/wellcome-L0063431.jpg" width="1200" height="1151" alt="John Snow 1855 年地图扫描，显示 Soho 的街道及沿街排列的死亡记号"></a><figcaption>John Snow，1855 年著作附图 · Wellcome Collection · Public Domain Mark。此图供史料对读。</figcaption></figure>
+  </div>
 <dl id="inventory" class="inventory" aria-label="SnowData 数据覆盖"><div><dt>死亡地点记录</dt><dd id="total-places">—</dd></div><div><dt>记录死亡人数</dt><dd id="total-deaths">—</dd></div><div><dt>水泵位置</dt><dd id="total-pumps">—</dd></div><div><dt>道路记录</dt><dd id="total-streets">—</dd></div></dl>
-<section id="map-section" class="chapter">
-  <p class="eyebrow">INTERACTIVE MAP</p><h2>沿街查看死亡记录与水泵</h2>
-  <p>圆面积表示该地点记录的死亡人数。选择地图符号可查看原始记录。道路图层显示端点可区分的路段。</p>
-  <div class="map-layout">
-    <div class="map-column"><div id="map" aria-label="1854 年 Soho 死亡地点、水泵和道路地图"></div>
-    <div class="detail"><h3>选中要素详情</h3><div id="details" aria-live="polite">尚未选择地图要素。</div></div></div>
-    <aside class="controls"><fieldset id="controls" disabled><legend>地图图层</legend>
-      <label><input type="checkbox" data-layer="deaths" checked><i class="dot"></i> 死亡地点</label>
-      <label><input type="checkbox" data-layer="pumps" checked><i class="pump-key"></i> 水泵</label>
-      <label><input type="checkbox" data-layer="streets" checked><i class="street-key"></i> 道路</label>
-      <div class="filters"><h3>每个地点记录的死亡人数</h3>
-      <div class="ranges"><label>至少（例）<select id="min"></select></label><label>至多（例）<select id="max"></select></label></div>
-      <div id="results" class="results" role="status" aria-atomic="true"></div>
-      <div class="actions"><button type="button" id="clear">清除筛选</button><button type="button" id="reset">恢复初始视图</button></div>
-      <button type="button" id="touch-pan" hidden aria-pressed="false">开启触屏拖动</button></div>
-    </fieldset><p id="status" role="status">正在读取 SnowData。</p></aside>
+<p class="inventory-note">SnowData 1.0.0 的数字化记录范围。道路数字为原始记录数，其中 435 条可绘制。</p>
+</section>
+<section id="map-section" class="chapter map-chapter" aria-labelledby="map-title">
+  <header class="chapter-heading">
+    <div><p class="eyebrow">Soho · London</p><h2 id="map-title" lang="en">Interactive Map</h2></div>
+    <p>沿街查看死亡地点、水泵与道路。点击符号查看记录，用右侧控制栏筛选地点或叠加空间密度。</p>
+  </header>
+  <div class="sticky-track"><div class="sticky-map">
+    <p id="status" class="control-note" role="status">正在读取 SnowData。</p>
+    <div class="map-layout">
+      <div class="map-column">
+        <div id="map" aria-label="1854 年 Soho 死亡地点、水泵和道路地图"></div>
+        <section class="detail" aria-labelledby="details-title">
+          <h3>当前筛选结果</h3>
+          <div id="results" class="results" role="status" aria-atomic="true" aria-label="当前筛选结果"></div>
+          <div class="detail-heading"><h3 id="details-title">选中要素详情</h3><button type="button" id="clear-feature" disabled>取消选中</button></div>
+          <div id="details" aria-live="polite">尚未选择地图要素。</div>
+        </section>
+      </div>
+      <aside class="controls" aria-labelledby="layers-title">
+        <h3 id="layers-title">图层与地图控制</h3>
+        <fieldset id="controls" disabled>
+          <label><input type="checkbox" data-layer="deaths" checked><i class="dot"></i> 死亡地点</label>
+          <label><input type="checkbox" data-layer="pumps" checked><i class="pump-key"></i> 水泵</label>
+          <label><input type="checkbox" data-layer="streets" checked><i class="street-key"></i> 历史道路</label>
+          <div class="actions"><button type="button" id="reset">恢复初始视图</button><button type="button" id="touch-pan" hidden aria-pressed="false">开启触屏拖动</button></div>
+          <label for="representation">死亡地点表达方式</label>
+          <select id="representation"><option value="proportional">比例圆</option><option value="uniform">等大小点</option></select>
+          <p id="representation-note" class="control-note">圆面积表示该地点记录的死亡人数。</p>
+          <details id="filter-tools" class="control-group">
+            <summary>筛选死亡地点与定位水泵</summary>
+            <label for="pump-picker">定位水泵</label>
+            <select id="pump-picker"><option value="">选择水泵</option></select>
+            <div class="ranges" aria-label="每个地点记录的死亡人数"><label>至少（例）<select id="min"></select></label><label>至多（例）<select id="max"></select></label></div>
+            <button type="button" id="clear">清除人数条件</button>
+          </details>
+          <details id="spatial-tools" class="control-group">
+            <summary>空间范围</summary>
+            <div class="actions"><button type="button" data-draw="rectangle" aria-pressed="false">矩形</button><button type="button" data-draw="polygon" aria-pressed="false">多边形</button></div>
+            <p id="spatial-status" class="control-note" role="status"></p>
+            <div class="actions"><button type="button" id="finish-selection" disabled>完成</button><button type="button" id="cancel-selection" disabled>取消绘制</button><button type="button" id="clear-selection" disabled>清除空间范围</button></div>
+          </details>
+          <details id="kde-tools" class="control-group">
+            <summary>KDE 空间密度</summary>
+  <fieldset id="kde-controls" class="kde-controls" disabled>
+    <label><input id="kde-visible" type="checkbox"> 显示地图叠加</label>
+    <label>地图权重 <select id="kde-weight"><option value="locations">地点等权</option><option value="deaths">死亡人数加权</option></select></label>
+    <label>带宽 <select id="kde-bandwidth"></select></label>
+    <label>叠加不透明度 <output id="kde-opacity-value" for="kde-opacity">65%</output> <input id="kde-opacity" type="range" min="0" max="100" value="65"></label>
+  </fieldset>
+  <p id="kde-status" class="control-note" role="status">正在读取 KDE 参数。</p>
+  <div class="kde-key"><span id="kde-ramp" aria-hidden="true"></span><span id="kde-legend"></span></div>
+          </details>
+          <details id="water-tools" class="control-group">
+            <summary>供水设施空间分析</summary>
+            <fieldset id="water-controls" disabled>
+              <label>目标水泵 <select id="water-pump"></select></label>
+              <button type="button" id="water-locate">定位目标泵</button>
+              <label>死亡地点距离色阶 <select id="water-distance"><option value="off">关闭</option><option value="nearest">到最近泵</option><option value="target">到目标泵</option></select></label>
+              <div id="water-distance-key" class="water-distance-key" hidden></div>
+              <label>缓冲范围 <select id="water-buffer"><option value="off">隐藏</option><option value="single">目标泵</option><option value="union">13 泵联合</option></select></label>
+              <label>缓冲半径 <select id="water-radius"></select></label>
+              <label><input type="checkbox" id="water-voronoi"> 显示 Voronoi 边界</label>
+              <label><input type="checkbox" id="water-highlight"> 高亮归属目标泵的地点</label>
+              <p id="water-buffer-result" class="control-note" role="status"></p>
+              <p id="water-load-status" class="control-note" role="status">正在读取供水分析数据。</p>
+              <p class="control-note">缓冲与分区汇总用全部记录。距离色阶与地点高亮随当前地图筛选显示。</p>
+            </fieldset>
+          </details>
+        </fieldset>
+        <p class="control-note">历史道路为 SnowData 线要素。当前地图无历史街区多边形图层。</p>
+      </aside>
+    </div>
+  </div></div>
+</section>
+<section id="distribution" class="chapter"><header class="chapter-heading"><div><p class="eyebrow">Soho · London</p><h2 lang="en">Spatial Distribution</h2></div><p>比较地点死亡人数与空间密度。点击频数柱筛选对应人数，空间范围继续生效。</p></header><div class="story analysis-panel"><div><h3>每个地点记录了多少人？</h3><p>横轴按每个地点记录的死亡人数分组，纵轴为地点数。</p><p class="chart-key"><span>符合当前条件</span><span>其余地点</span></p></div>
+<div class="frequency"><p id="chart-summary" role="status"></p><p id="chart-bin-detail" class="control-note">指向或聚焦柱形可查看该组的准确数量。</p><div class="axis-title">地点数（个）</div><div class="plot"><div id="chart-scale" aria-hidden="true"></div><div id="histogram" aria-label="各记录死亡人数对应的地点数量"></div></div><div class="axis-title axis-x">每个地点记录的死亡人数（例）</div></div></div></section>
+<section id="kde" class="chapter kde-chapter" aria-labelledby="kde-title">
+  <p class="eyebrow">SPATIAL DISTRIBUTION · KDE</p>
+  <h2 id="kde-title">哪里出现较高的记录强度？</h2>
+  <p>密度图使用全部 SnowData 地点。等权模式把每个地点计一次，加权模式按该地点记录的死亡人数计权。地图的 Count 与空间筛选只影响点图层。</p>
+  <p><a href="#kde-tools" data-open-controls="kde-tools">在地图控制栏调整叠加图层</a></p>
+  <div class="kde-comparison">
+    <figure><img id="kde-preview-locations" loading="lazy" alt="地点等权 KDE"><figcaption id="kde-caption-locations">地点等权</figcaption></figure>
+    <figure><img id="kde-preview-deaths" loading="lazy" alt="死亡人数加权 KDE"><figcaption id="kde-caption-deaths">死亡人数加权</figcaption></figure>
+  </div>
+  <p id="kde-compare"></p>
+  <p>20、40、80 米用于比较局部结构与平滑后的整体分布。40 米接近 SnowData 的 Scott 参考尺度。每种权重的三个带宽共用色阶；两种权重的单位及上限不同。</p>
+  <div class="kde-table" tabindex="0" role="region" aria-label="带宽敏感性表格，可横向滚动">
+  <table><caption>带宽敏感性 · 高值区取各自峰值的 50% 以上</caption><thead><tr><th scope="col">权重</th><th scope="col">带宽（米）</th><th scope="col">峰值（各自单位／km²）</th><th scope="col">高值区数</th><th scope="col">高值区面积（m²）</th><th scope="col">峰值较 40 米移动（米）</th></tr></thead><tbody id="kde-results"></tbody></table>
+  </div>
+  <p class="control-note">使用米制格网与各向同性高斯核。研究范围为点位外包矩形外扩 80 米后对齐格网，显示在该范围内；可见边缘受裁剪和记录覆盖所限。结果是记录强度，缺少人口分母，不能据此估计死亡率或感染风险。 <a href="./docs/kde-methods.html" target="_blank" rel="noopener">数据来源与复现</a></p>
+</section>
+<section id="water" class="chapter" aria-labelledby="water-title">
+  <header class="chapter-heading"><div><p class="eyebrow">Soho · London</p><h2 id="water-title" lang="en">Water Infrastructure</h2></div><p>比较 317 个地点与 13 座公共水泵的米制直线距离。距离和覆盖比例均基于 SnowData 全量记录。</p></header>
+  <div class="water-grid">
+    <article class="analysis-panel"><h3>死亡地点到水泵有多远？</h3>
+      <p id="water-observation" role="status">正在读取供水分析。</p>
+      <div class="kde-table" tabindex="0" role="region" aria-label="距离统计表，可横向滚动"><table><caption>平均与中位直线距离（米）</caption>
+      <thead><tr><th scope="col">基准</th><th scope="col">等权平均</th><th scope="col">等权中位</th><th scope="col">加权平均</th><th scope="col">加权中位</th></tr></thead><tbody id="water-distance-table"></tbody></table></div>
+      <p class="control-note"><a href="#water-tools" data-open-controls="water-tools">在地图右栏查看距离色阶与分区</a></p>
+    </article>
+    <article class="analysis-panel"><h3>最近泵归属比较</h3>
+      <p class="control-note">条长表示归属地点数与记录死亡人数各占其全量的比例。点击一行定位水泵，显示对应分区并高亮筛选后仍可见的归属地点。</p>
+      <p class="water-chart-key"><span>地点比例</span><span>记录死亡比例</span></p>
+      <div id="water-chart" aria-label="按最近水泵分组的地点和记录死亡比例"></div>
+    </article>
+    <article class="analysis-panel"><h3>比较缓冲覆盖和重叠</h3>
+      <p>单泵按半径逐地点判定。联合统计中，同一地点只计一次。重叠指同时落在至少两座泵的圆形缓冲内。</p>
+      <div class="kde-table" tabindex="0" role="region" aria-label="联合缓冲统计表，可横向滚动"><table><caption>13 泵联合缓冲，全量记录</caption>
+      <thead><tr><th scope="col">半径（米）</th><th scope="col">联合 地点／例</th><th scope="col">重叠 地点／例</th><th scope="col">范围外 地点／例</th></tr></thead><tbody id="water-coverage-table"></tbody></table></div>
+    </article>
+    <article class="analysis-panel"><h3>Voronoi 几何分区</h3>
+      <p>边界为 SnowData 点位外包框外扩并对齐格网得到的分析窗口。分区仅表示几何最近泵，不能确定实际取水、步行路线或历史供水范围。</p>
+      <div class="kde-table" tabindex="0" role="region" aria-label="水泵分区统计表，可横向滚动"><table><caption>分区面积与全量最近邻归属</caption>
+      <thead><tr><th scope="col">水泵</th><th scope="col">面积（m²）</th><th scope="col">地点</th><th scope="col">记录死亡</th><th scope="col">地点占比</th><th scope="col">死亡占比</th></tr></thead><tbody id="water-assignment-table"></tbody></table></div>
+      <p class="control-note"><a href="./docs/water-methods.html" target="_blank" rel="noopener">方法、数据来源与复现</a></p>
+    </article>
   </div>
 </section>
-<section id="distribution" class="chapter story"><div><p class="eyebrow">SPATIAL DISTRIBUTION</p><h2>每个地点记录了多少人？</h2><p>下图按单个地点的死亡人数分组。条长表示拥有该记录人数的地点数。选择一组可在地图上查看对应地点。</p></div><div id="histogram" aria-label="各记录死亡人数对应的地点数量"></div></section>
-<section id="history" class="chapter story"><div><p class="eyebrow">HISTORICAL CONTEXT</p><h2>历史地图与现代数字化</h2></div><div><p>Snow 在 1855 年出版的著作中展示了 1854 年 Soho 调查地图。本站地图使用 Niamh Mimnagh 从原图配准、数字化并于 2025 年发布的 SnowData 1.0.0。道路是数字化的历史路段；水泵按该数据集的原始 ID 展示。</p><p>历史扫描供对读，交互地图以 SnowData 道路为地理背景。图中的死亡地点数、Count 合计、水泵数和道路记录数都以当前数据为范围。</p></div></section>
-<section id="evidence" class="chapter story"><div><p class="eyebrow">EVIDENCE &amp; CONCLUSION</p><h2>地图如何帮助调查？</h2></div><div><p>Snow 将死亡地点与公共水泵并置，再以走访调查取水习惯。原著还记载了邻近救济院使用自有水源，以及疫情在拆除 Broad Street 水泵手柄之前已经回落。</p><p>空间邻近可以提出值得调查的线索。实际取水需结合走访记录；仅凭此地图无法确定个人暴露、死亡率或停用水泵的独立影响。</p><ul><li><a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_39">Snow 原著调查经过，第 39–45 页</a></li><li><a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_49">原著表 I 及解释，第 49–52 页</a></li><li><a href="https://cran.r-project.org/web/packages/SnowData/index.html">SnowData 1.0.0 · CRAN</a> · <a href="./data/COPYING">数据 GPL-3 许可证</a></li></ul></div></section>
+<section id="temporal" class="chapter" aria-labelledby="temporal-title">
+  <header class="chapter-heading">
+    <div><p class="eyebrow">Soho · 1854</p><h2 id="temporal-title" lang="en">Temporal Patterns</h2></div>
+    <p>同一批致死性病例可按发病日期或死亡日期统计。两条曲线采用 Snow 原著表 I，独立于 SnowData 地图和空间筛选。</p>
+  </header>
+  <article class="analysis-panel">
+    <fieldset id="temporal-controls" class="temporal-controls" disabled aria-label="时间图表控制">
+      <label>显示方式 <select id="temporal-mode"><option value="daily">逐日</option><option value="cumulative">累计</option></select></label>
+      <label>起始日期 <select id="temporal-start"></select></label>
+      <label>结束日期 <select id="temporal-end"></select></label>
+      <button type="button" id="temporal-reset">恢复完整时间范围</button>
+      <div class="temporal-legend">
+        <label><input type="checkbox" id="temporal-fatal_attacks" checked><span class="temporal-swatch fatal_attacks"></span>致死性发病</label>
+        <label><input type="checkbox" id="temporal-deaths" checked><span class="temporal-swatch deaths"></span>死亡记录</label>
+      </div>
+    </fieldset>
+    <p id="temporal-status" class="control-note" role="status">正在读取表 I 时间数据。</p>
+    <p id="temporal-peaks" class="control-note"></p>
+    <figure class="temporal-figure">
+      <figcaption id="temporal-axis">记录数量（例）</figcaption>
+      <svg id="temporal-chart" role="group" aria-label="致死性发病与死亡记录时间曲线"></svg>
+      <label>查看日期 <select id="temporal-inspect" disabled aria-describedby="temporal-tooltip"></select></label>
+      <output id="temporal-tooltip" class="temporal-readout" aria-live="polite"></output>
+    </figure>
+    <section class="temporal-events" aria-labelledby="temporal-events-title">
+      <h3 id="temporal-events-title">历史事件</h3>
+      <div id="temporal-event-detail" class="temporal-event-detail" aria-live="polite" hidden></div>
+      <p id="temporal-event-status" class="control-note">选择图中编号或列表事件可查看当日记录。</p>
+      <ol id="temporal-event-list"></ol>
+      <p class="control-note">致死性发病于 9 月 1 日达到峰值，死亡记录于 9 月 2 日达到峰值。Snow 于 9 月 7 日报告调查，水泵手柄于 9 月 8 日拆除，当时两条逐日序列均已过峰。这个先后顺序不足以判断干预无效，两条汇总曲线也无法单独估计拆除手柄的因果效果。</p>
+    </section>
+    <p id="temporal-unknown" class="control-note"></p>
+    <p class="control-note"><a href="./docs/temporal-methods.html" target="_blank" rel="noopener">时间分析方法与数据来源</a></p>
+  </article>
+</section>
+<section id="history" class="chapter story"><div><p class="eyebrow">Soho · 1854</p><h2 lang="en">Historical Context</h2></div><div><p>Snow 在 1855 年出版的著作中展示了 1854 年 Soho 调查地图。本站地图使用 Niamh Mimnagh 从原图配准、数字化并于 2025 年发布的 SnowData 1.0.0。道路是数字化的历史路段，不含街区多边形。水泵保留数据集的原始 ID。</p><p>历史扫描供对读，交互地图以 SnowData 道路为地理背景。图中的死亡地点数、Count 合计、水泵数和道路记录数都以当前数据为范围。</p><p>SnowData 的 9 号泵对应 1855 年出版图中的 Broad Street 水泵。出版图将泵标在 Broad Street 与 Cambridge Street 交会处，后来版本修正了位置。其它泵按源编号与相对方位显示。 <a href="https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_f.html">原图与修正图对照</a></p></div></section>
+<section id="evidence" class="chapter" aria-labelledby="evidence-title">
+  <header class="chapter-heading">
+    <div><p class="eyebrow">Soho · 1854</p><h2 id="evidence-title" lang="en">Evidence &amp; Conclusion</h2></div>
+    <div><h3 lang="en">From Observation to Evidence</h3><p>1854 年，伦敦 Soho 的霍乱暴发促使 John Snow 调阅死亡登记、走访现场并询问居民怎样取水。历史调查、空间分析和时间序列分别记录了什么？把它们放在一起，又能解释到哪一步？</p></div>
+  </header>
+
+  <section class="evidence-part" aria-labelledby="evidence-h1">
+    <header><p class="eyebrow">01 · H1 · 原著调查</p><h3 id="evidence-h1" lang="en">Historical Investigation</h3></header>
+    <div>
+      <p class="evidence-lead">在 Snow 详查的早期死亡登记批次中，<strong>10 例死亡</strong>发生在明显更靠近其他水泵的住宅。其中 <strong>5 例</strong>的家属报告，家中惯常从 Broad Street 水泵取水。</p>
+      <p>这些家属报告提供了关于取水习惯的历史线索，也说明居民可能绕过较近的水泵。调查范围、回忆及缺报限制了对个体饮水和社区暴露的判断。</p>
+      <p class="evidence-links"><a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_39" target="_blank" rel="noopener">Snow 原著第 39–41 页</a></p>
+    </div>
+  </section>
+
+  <section class="evidence-part" aria-labelledby="evidence-s12">
+    <header><p class="eyebrow">02 · S1–S2 · 现代 GIS</p><h3 id="evidence-s12" lang="en">Spatial Evidence</h3></header>
+    <div>
+      <dl class="evidence-stats" aria-label="SnowData 公开版记录">
+        <div><dt>死亡地点</dt><dd>317</dd></div>
+        <div><dt>例记录死亡</dt><dd>573</dd></div>
+        <div><dt>座水泵</dt><dd>13</dd></div>
+      </dl>
+      <p>SnowData 的死亡地点沿数字化街道呈现局部集中。按平面直线距离比较 13 座泵，Broad Street 水泵（ID 9）是 <strong>178/317 个地点</strong>的几何最近泵，占 56.15%。按这些地点的 Count 加总，对应 <strong>351/573 例记录死亡</strong>，占 61.26%。两种口径下，ID 9 的归属数均为 13 泵中最多。这些比值衡量几何邻近，无法估计实际使用该泵的人数或比例。</p>
+      <p class="evidence-links"><a href="#map-section">查看交互地图</a> · <a href="#water">查看水泵距离</a> · <a href="./docs/snowdata-sources.html" target="_blank" rel="noopener">SnowData 来源</a> · <a href="./docs/water-methods.html" target="_blank" rel="noopener">距离方法</a></p>
+    </div>
+  </section>
+
+  <section class="evidence-part" aria-labelledby="evidence-s3">
+    <header><p class="eyebrow">03 · S3 · 现代 GIS</p><h3 id="evidence-s3" lang="en">Spatial Density</h3></header>
+    <div>
+      <p>地点等权让每个地点贡献一次，Count 加权让记录死亡人数多的地点贡献更多。下图采用相同的 40 米带宽，接近本样本的 Scott 参考尺度（40.21 米），用于展示和比较。地点等权色阶上限为 6,200 地点／km²，Count 加权上限为 16,700 例记录死亡／km²。</p>
+      <div class="kde-comparison evidence-kde">
+        <figure><img src="./data/kde/locations_40.webp" loading="lazy" width="229" height="247" alt="40 米带宽的地点等权 KDE"><figcaption>地点等权 · 地点／km²</figcaption></figure>
+        <figure><img src="./data/kde/deaths_40.webp" loading="lazy" width="229" height="247" alt="40 米带宽的 Count 加权 KDE"><figcaption>Count 加权 · 例记录死亡／km²</figcaption></figure>
+      </div>
+      <p>从 20 米增加到 40 米和 80 米，同一权重下的峰值降低、半峰高值区扩大。以各自峰值的 50% 为阈值，等权模式在 20 米下有三个高值区，40 米和 80 米下各为一片。KDE 描述记录的空间密度，缺少估计死亡率或个体风险所需的人口及暴露分母。</p>
+      <p class="evidence-links"><a href="#kde-tools" data-open-controls="kde-tools">定位地图 KDE 控件</a> · <a href="./docs/kde-methods.html" target="_blank" rel="noopener">密度方法与尺度比较</a></p>
+    </div>
+  </section>
+
+  <section class="evidence-part" aria-labelledby="evidence-t12">
+    <header><p class="eyebrow">04 · T1–T2 · 原著与时间汇总</p><h3 id="evidence-t12" lang="en">Temporal Evidence</h3></header>
+    <div>
+      <p>Snow 原著表 I 的观察期为 <strong>1854 年 8 月 19 日至 9 月 30 日，共 43 天</strong>。</p>
+      <div class="evidence-time-totals">
+        <div>
+          <h4>按已知发病日期统计的致死性病例</h4>
+          <dl class="evidence-time-values">
+            <div><dt>累计</dt><dd>571 例</dd></div>
+            <div><dt>9 月 1 日峰值</dt><dd>143 例</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h4>按死亡日期统计的记录</h4>
+          <dl class="evidence-time-values">
+            <div><dt>累计</dt><dd>616 例</dd></div>
+            <div><dt>9 月 2 日峰值</dt><dd>127 例</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p>Snow 曾根据病程与死亡日期推定部分病例的发病日期。另有 <strong>45 例发病日期未知</strong>，其死亡已计入 616 例，发病曲线未将其分配到任何一天。</p>
+      <ul class="evidence-events">
+        <li><a href="#temporal-event-water-examination"><time datetime="1854-09-03">9 月 3 日</time> Snow 查验 Broad Street 水泵的水</a> <a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_39" target="_blank" rel="noopener">原著第 39 页</a></li>
+        <li><a href="#temporal-event-parish-report"><time datetime="1854-09-07">9 月 7 日</time> Snow 向 St James 教区主管机构报告调查</a> <a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_40" target="_blank" rel="noopener">原著第 40 页</a></li>
+        <li><a href="#temporal-event-pump-handle"><time datetime="1854-09-08">9 月 8 日</time> Broad Street 水泵手柄拆除</a> <a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_51" target="_blank" rel="noopener">原著第 51 页</a></li>
+      </ul>
+      <p>手柄拆除时，两条逐日序列均已过峰。这个先后关系无法单独判定干预是否有效，也无法估计手柄拆除的独立因果效果。</p>
+      <p class="evidence-links"><a href="#temporal">查看逐日及累计曲线</a> · <a href="https://www.gutenberg.org/files/72894/72894-h/72894-h.htm#Page_49" target="_blank" rel="noopener">原著表 I 及日期估计，第 49–50 页</a> · <a href="./docs/temporal-methods.html" target="_blank" rel="noopener">时间数据与转录方法</a></p>
+    </div>
+  </section>
+
+  <section class="evidence-part" aria-labelledby="evidence-lines">
+    <header><p class="eyebrow">05 · 综合解释</p><h3 id="evidence-lines" lang="en">Multiple Lines of Evidence</h3></header>
+    <div>
+      <dl class="evidence-questions">
+        <div><dt>居民怎样取水？</dt><dd>历史询访记录了家属所知的取水习惯，包括有人越过较近的水泵。</dd></div>
+        <div><dt>死亡地点在哪里集中？</dt><dd>空间分析比较 13 座泵的邻近关系，KDE 显示记录在不同尺度下的集中程度。</dd></div>
+        <div><dt>调查发生在疫情的哪个阶段？</dt><dd>逐日记录给出两条序列各自的峰值，史料将查验、报告和拆除放回这一时间顺序。</dd></div>
+      </dl>
+      <p>空间格局帮助定位值得调查的地点，历史询访提供部分家庭的取水线索，时间记录则帮助判断地方行动发生在疫情的哪个阶段。现有资料无法将询访报告与 SnowData 的 317 个死亡地点逐一对应。几何最近泵归属可以引导调查，具体取水行为仍需由史料支持。</p>
+    </div>
+  </section>
+
+  <section class="evidence-part" aria-labelledby="evidence-limits">
+    <header><p class="eyebrow">06</p><h3 id="evidence-limits" lang="en">Limitations</h3></header>
+    <ul class="evidence-limits">
+      <li><strong>数据版本。</strong> SnowData 为 317 个地点、573 例记录死亡、13 座泵；原完整版 Wilson 为 250 个地点、489 例、8 座泵。输入不同，旧版比例无法直接套用。</li>
+      <li><strong>时空关联。</strong> 表 I 的逐日汇总缺少可连接 SnowData 地点的个案标识，无法给单个地点分配发病或死亡日期。</li>
+      <li><strong>路径。</strong> 直线距离没有考虑街道转折、入口或障碍，无法还原步行距离。</li>
+      <li><strong>取水来源。</strong> 居民可能选择较远的泵或其他水源；几何最近归属无法确定实际取水。</li>
+      <li><strong>密度分母。</strong> KDE 平滑的是记录次数，缺少人口和暴露分母，无法估计死亡率或个体风险。</li>
+      <li><strong>干预效果。</strong> 两条汇总曲线缺少同期对照，无法分离拆除手柄、迁居和暴露变化的影响。</li>
+      <li><strong>历史定位。</strong> 原图记录、数字化和地理配准都有误差，限制了对个别地址、泵位和精细边界的判断。</li>
+    </ul>
+  </section>
+
+  <section class="evidence-part evidence-conclusion" aria-labelledby="evidence-conclusion">
+    <header><p class="eyebrow">07 · 综合解释</p><h3 id="evidence-conclusion" lang="en">Conclusion</h3></header>
+    <div>
+      <p class="evidence-lead">SnowData 的死亡记录在 Broad Street 周边呈现局部集中。在纳入比较的水泵中，Broad Street 水泵的几何最近归属最多。现代 GIS 让这一邻近关系可以用统一的直线距离标准复核，也用两种 KDE 权重和多档带宽显示，集中区域的形态会随计数口径与平滑尺度变化。</p>
+      <p>Snow 的询访发现，有家庭虽住得更靠近别的水泵，仍惯常从 Broad Street 取水。这些报告为泵水可能参与传播提供了线索，也解释了为什么仅凭住宅离哪座泵最近，无法判断家中从哪里取水。将表 I 的逐日统计与查验、报告和拆除手柄的史料对读，可以看到 9 月 8 日拆除手柄时，两条逐日序列均已过峰。由此可以确认时间顺序，现有汇总资料仍不足以估计拆除手柄的独立效果。</p>
+      <p>Snow 调查的历史意义在于把地图上的聚集转化为可以通过登记记录和居民走访追查的传播假说。空间复算使地理线索可核查，时间记录交代行动背景，询访则提供理解这些线索所需的行为证据。</p>
+    </div>
+  </section>
+</section>
 </main>
 <footer class="shell mast"><a class="brand" href="#opening">THE GHOST MAP</a><span>Soho · 历史地图课程项目</span></footer>
 </body></html>

@@ -15,3 +15,9 @@
 ## Wellcome Collection 历史地图 · Public Domain Mark 1.0
 
 `data/wellcome-L0063431.jpg` 为 John Snow 1855 年著作附图 *On the mode of communication of cholera* 的馆藏扫描版本。馆藏条目 scxxxa5b、IIIF 图像 L0063431。保留 John Snow、Wellcome Collection 和原始图像链接。Public Domain Mark 1.0 是该扫描的公版状态标识。 [馆藏和权利说明](https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b) · [IIIF 原址](https://iiif.wellcomecollection.org/image/L0063431/full/1200,/0/default.jpg) · [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/)
+
+## 空间派生与时间转录
+
+SnowData 的 KDE、距离、缓冲和 Voronoi 派生数据沿用 GPL-3。Leaflet 移除了指向未分发调试映射的注释，保留运行代码与许可。 [KDE](data/kde/README.md) · [供水](data/water/README.md)
+
+时间数字由项目从 Snow 1855 年表 I 独立转录。公开数据及馆藏资源分别沿用各自权利依据；Gutenberg 电子书和 HistData 数据包未随站分发。 [时间来源](data/temporal/README.md)

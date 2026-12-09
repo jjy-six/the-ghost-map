@@ -1,0 +1,5 @@
+-r requirements.txt
+-r kde-requirements.txt
+Shapely==2.1.1
+Markdown==3.4.1
+beautifulsoup4==4.12.3

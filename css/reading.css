@@ -1,0 +1,17 @@
+.reading {
+  width: min(58rem, calc(100% - 2rem));
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+main.reading { padding-block: 2rem 4rem; }
+.reading h1 { font-size: clamp(2rem, 5vw, 3.55rem); line-height: 1.14; letter-spacing: normal; }
+.reading h2 { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: normal; }
+.reading article h2 { border-top: 1px solid var(--line); padding-top: 1em; margin-top: 1.5em; }
+.reading a { color: var(--blue); }
+.reading-table, .reading pre { overflow-x: auto; }
+.reading-table table { width: 100%; min-width: 30rem; border-collapse: collapse; text-align: left; }
+.reading-table th, .reading-table td { border-bottom: 1px solid var(--line); padding: .45rem .65rem; vertical-align: top; }
+.reading-table th, .reading code, .reading pre { background: #ece4d6; }
+.reading pre { padding: .85rem; }
+.reading blockquote { margin-inline: 0; border-left: 3px solid var(--archive); padding-left: 1rem; }
+.reading img { max-width: 100%; height: auto; }

@@ -1,57 +1,38 @@
 # THE GHOST MAP
 
-**John Snow’s 1854 Cholera Investigation in Soho, London**
+1854 年 Soho 霍乱调查留下了死亡记录、地图及取水访谈。本项目用 SnowData 复查空间关系，并转录 Snow 1855 年原著表 I 观察疫情随时间的变化。 [GitHub Pages 网站](https://jjy-six.github.io/the-ghost-map/)
 
-1854 年，伦敦 Soho 暴发霍乱。John Snow 将死亡记录与公共水泵位置并置，并走访家属了解取水情况。这个交互式历史地图以 Niamh Mimnagh 整理的 SnowData 1.0.0 为依据，帮助读者观察死亡记录的空间分布及其与水泵的位置关系。地理邻近只提供调查线索，实际取水与传播条件须结合历史记录判断。
-
-## 地图功能
-
-- 缩放、平移和复位，独立切换死亡地点、水泵与道路。
-- 用圆面积表示地点的记录死亡人数，提供悬停提示、扩大命中范围及点选详情。
-- 按每个地点的记录死亡人数筛选，实时显示匹配地点与记录死亡人数；频数图可直接选值。
-- 以 Wellcome 公版原图作史料对读，互动地图以 SnowData 道路为地理背景。
-
-## 数据及许可
-
-| 数据 | 口径 |
+| 章节 | 内容 |
 | --- | --- |
-| 死亡地点 | 317 条地点记录，Count 合计 573 例记录死亡，单点 1–18 例 |
-| 水泵 | 13 座，使用源数据 ID |
-| 道路 | 436 条源记录，绘制 435 条。ID 425 的源端点重合，保留记录及属性，几何记为空 |
+| [Opening](index.html#opening) | 调查背景、馆藏地图、数据覆盖 |
+| [Interactive Map](index.html#map-section) | 点选、图层切换、比例圆、等大小点、矩形及多边形选择、Count 筛选与频数联动 |
+| [Spatial Distribution](index.html#distribution) | 等权与 Count 加权 KDE，20／40／80 米带宽，默认 40 米，可调整透明度 |
+| [Water Infrastructure](index.html#water) | 13 泵直线距离、75／100／125／150 米缓冲与 Voronoi 分区 |
+| [Temporal Patterns](index.html#temporal) | 43 天逐日与累计序列、日期筛选和三项历史事件 |
+| [Evidence & Conclusion](index.html#evidence) | 对读历史询访、GIS 计算与时间变化 |
 
-## Project Source Code License
+## 来源与局限
 
-项目自行编写的 HTML、CSS、JavaScript 和 Python 数据转换脚本采用 MIT，版权为 Copyright (c) 2026 Six。授权范围限这些原创代码。 [MIT 许可证](LICENSE)
+SnowData 1.0.0 含 317 个死亡地点、573 例记录死亡、13 座泵和 436 条道路记录，435 条可绘；道路 ID 425 保持空几何。距离使用平面直线，几何归属无法确定实际取水，KDE 缺少风险分母。 [SnowData 来源](docs/snowdata-sources.html) · [KDE 方法](docs/kde-methods.html) · [供水方法](docs/water-methods.html)
 
-## Third-party Data and Software Licenses
+表 I 独立转录记录 571 例已知日期的致死性发病、616 例死亡；另有 45 例发病日期未知，死亡已计入 616。时间记录无法与空间点逐案联结，汇总曲线无法估计拆除手柄的独立效果。 [时间方法](docs/temporal-methods.html)
 
-SnowData 1.0.0 及其 GeoJSON 派生数据采用 GPL-3。随站提供的 Leaflet 1.9.4 采用 BSD 2-Clause。Wellcome 馆藏扫描标有 Public Domain Mark 1.0。各资源沿用原有条款或权利标识。 [第三方声明](THIRD_PARTY_NOTICES.md) · [GPL-3 数据许可](data/COPYING) · [Leaflet 许可证](vendor/leaflet/LICENSE)
+## 本地运行与复现
 
-## Data Attribution
+运行网站仅需静态 HTTP。用 Python 3.12 在项目根目录运行 `python -B -m http.server 8765 --bind 127.0.0.1)，打开 [本地预览](http://127.0.0.1:8765/index.html)。
 
-SnowData 1.0.0 由 Niamh Mimnagh 经 CRAN 发布（2025），根据 John Snow 1855 年出版的附图整理 1854 年事件。GeoJSON 从 OSGB36 英国国家格网转换为 WGS84。 [CRAN 数据页](https://cran.r-project.org/web/packages/SnowData/index.html) · [数据字典、出处与转换说明](data/README.md)
+复现环境执行 `python -m pip install -r scripts/rc-requirements.txt`。下面的生成命令会写入派生文件；核对发布候选时运行独立验证列。
 
-封面影像为 Wellcome Collection 的 John Snow 1855 年图像，馆藏条目 scxxxa5b。 [馆藏与权利](https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b)
+| 流程 | 生成 | 验证 |
+| --- | --- | --- |
+| SnowData | `python -B scripts/convert.py --archive data/source/SnowData_1.0.0.tar.gz` | `python -B tests/verify_snowdata.py` |
+| KDE | `python -B scripts/build_kde.py` | `python -B tests/verify-kde.py` |
+| 供水 | `python -B scripts/build_water.py` | `python -X utf8 -B tests/verify-water.py` |
+| 时间 | `python -B scripts/build_temporal.py` | `python -B tests/verify_temporal.py` |
+| 阅读页 | `python -B scripts/render_reading_pages.py` | 检查页面与返回锚点 |
 
-## 技术与本地运行
+坐标转换的字节级复现受 pyproj／PROJ 版本与操作选择影响。 [发布文件清单](RELEASE_FILES.txt) · [候选 SHA-256](RC_SHA256SUMS.txt) · [发布核对](DEPLOYMENT_CHECKLIST.md)
 
-静态 HTML、CSS、JavaScript、Leaflet。脚本、样式、影像和数据采用相对路径，频数图使用原生按钮和 CSS，地图运行无需 CDN 或后台服务。在本目录运行：
+## 许可
 
-```powershell
-python -B -m http.server 8765 --bind 127.0.0.1
-```
-
-本地入口为 `http://127.0.0.1:8765/`。可在其他空闲端口启动。GitHub Pages 发布方式见 [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)。
-
-## 重建 GeoJSON
-
-```powershell
-python -m pip install -r scripts/requirements.txt
-python -B scripts/convert.py --archive data/source/SnowData_1.0.0.tar.gz
-```
-
-转换脚本核验官方源包 SHA-256、表结构、记录和几何。初始发布基准提交 `cfe10c9` 的校验记录见 [RELEASE_SHA256SUMS.txt](RELEASE_SHA256SUMS.txt)。
-
-## 作者
-
-作者、学号与 GitHub 账号由项目作者补充。
+原创代码采用 MIT，版权为 Six（2026）。SnowData 及空间派生、Leaflet、Wellcome 扫描和时间转录各有对应出处与权利说明。 [MIT](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

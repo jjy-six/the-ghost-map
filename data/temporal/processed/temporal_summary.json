@@ -1,0 +1,28 @@
+{
+  "start": "1854-08-19",
+  "end": "1854-09-30",
+  "days": 43,
+  "unknown_attack_dates": 45,
+  "totals": {
+    "fatal_attacks": 571,
+    "deaths": 616
+  },
+  "printed_totals": {
+    "fatal_attacks": 616,
+    "deaths": 616
+  },
+  "peaks": {
+    "fatal_attacks": {
+      "value": 143,
+      "dates": [
+        "1854-09-01"
+      ]
+    },
+    "deaths": {
+      "value": 127,
+      "dates": [
+        "1854-09-02"
+      ]
+    }
+  }
+}

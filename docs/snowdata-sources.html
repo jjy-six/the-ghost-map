@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnowData 1.0.0 · 数据来源与许可 | THE GHOST MAP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/map.css">
+<link rel="stylesheet" href="../css/reading.css">
+</head>
+<body>
+<header class="mast reading">
+  <a class="brand" href="../index.html">THE GHOST MAP</a>
+  <a href="../index.html#water">返回原网页章节</a>
+</header>
+<main class="reading">
+  <p class="eyebrow" lang="en">Water Infrastructure</p>
+  <p class="control-note">从主网页打开后，切回原标签页即可继续使用原地图状态。</p>
+  <article>
+<h1 id="snowdata-100">SnowData 1.0.0 · 数据来源与许可</h1>
+<ul>
+<li><strong>作者及发布渠道</strong>：Niamh Mimnagh，经 CRAN 于 2025-03-15 发布 SnowData 1.0.0。数据描绘 1854 年 Soho 疫情及街道、水泵，所据 John Snow 地图刊于 1855 年。CRAN 源包 DESCRIPTION 标示 GPL-3。 <a href="https://cran.r-project.org/web/packages/SnowData/index.html">CRAN 数据包</a> · <a href="https://cran.r-project.org/src/contrib/SnowData_1.0.0.tar.gz">官方源包下载</a> · <a href="https://cran.r-project.org/web/packages/SnowData/refman/SnowData.html">对象说明</a></li>
+<li><strong>来源材料</strong>：<code>source/SnowData_1.0.0.tar.gz</code> 保留官方分发包及其中的作者和来源声明，SHA-256 为 <code>c4a5b056393e4f3d665d7ee27ec60b483eb7954fdf6517b3412fce8503aa30aa</code>。本目录的 GeoJSON 导出版按 GPL-3 分发，全文见 <a href="../data/COPYING">COPYING</a>。源代码、字段转换和校验见 <a href="../scripts/convert.py">convert.py</a>。GPL 正文取自 <a href="https://spdx.org/licenses/GPL-3.0-only.html">SPDX GPL-3.0-only</a>。</li>
+<li><strong>转换声明</strong>：2026-12-07 将英国国家格网 OSGB36 / EPSG:27700 转为 WGS84，经度在前、纬度在后，按 RFC 7946。pyproj 使用 <code>always_xy=True</code> 并禁止 ballpark；本次实际选用 <code>Inverse of British National Grid + OSGB36 to WGS 84 (6) + axis order change (2D)</code>。保留所有原表字段及 ID，经纬度保留 8 位小数。为获得字节相同的导出，使用相同版本 pyproj/PROJ 及网格配置。</li>
+<li><strong>街道异常</strong>：原表 ID 425 的起止节点均为 314，两个端点均为 (529703, 181023)，原字段 dist = 49.201 米。保留原属性和记录，以 RFC 7946 的 <code>geometry: null</code> 表示无法绘制的线段。道路总数 436，实际绘制 435 条。</li>
+<li><strong>馆藏扫描</strong>：<code>wellcome-L0063431.jpg</code> 为馆藏指定条目 scxxxa5b 的 IIIF 1200 像素版本，Credit 为 <em>On the mode of communication of cholera / by John Snow. Source: Wellcome Collection.</em> 权利标识 Public Domain Mark 1.0。扫描用于页面史料对读。 <a href="https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b">馆藏权利与署名</a> · <a href="https://iiif.wellcomecollection.org/image/L0063431/full/1200,/0/default.jpg">IIIF 原址</a></li>
+</ul>
+<div aria-label="文档表格，可横向滚动" class="reading-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">导出</th>
+<th scope="col">官方源对象</th>
+<th scope="col">记录及字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deaths.geojson</td>
+<td>cholera_cases</td>
+<td>317 个 Point；id、Count、Angle、Easting、Northing；Count 合计 573，范围 1–18。</td>
+</tr>
+<tr>
+<td>pumps.geojson</td>
+<td>pump_locations</td>
+<td>13 个 Point；id、Easting、Northing。</td>
+</tr>
+<tr>
+<td>streets.geojson</td>
+<td>streets</td>
+<td>436 条；id、dist、start_point、end_point、两端的 Easting/Northing；435 条 LineString、1 条空几何。</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+
+</main>
+</body>
+</html>

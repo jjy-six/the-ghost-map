@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 5D · SnowData 供水设施空间分析与验收 | THE GHOST MAP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/map.css">
+<link rel="stylesheet" href="../css/reading.css">
+</head>
+<body>
+<header class="mast reading">
+  <a class="brand" href="../index.html">THE GHOST MAP</a>
+  <a href="../index.html#water">返回原网页章节</a>
+</header>
+<main class="reading">
+  <p class="eyebrow" lang="en">Water Infrastructure</p>
+  <p class="control-note">从主网页打开后，切回原标签页即可继续使用原地图状态。</p>
+  <article>
+<h1 id="phase-5d-snowdata">Phase 5D · SnowData 供水设施空间分析与验收</h1>
+<h2 id="_1">输入、名称与核验</h2>
+<p>本阶段对照了原完整版 <code>scripts/pump_analysis.py</code>、<code>js/water-analysis.js</code>、右栏和 Phase 2B 的距离、缓冲、Voronoi、泵名与浏览器验收文档。计算只读取当前公开版 SnowData 的三份 GeoJSON。样本为 317 个死亡地点、573 例记录死亡、13 座泵、436 条道路记录（435 条可绘）。未使用 Wilson／GeoDa 数据、旧图幅边界或旧分析数字。</p>
+<p>13 座泵均为合法 Point，原 ID 唯一、源格网坐标无重合或非有限项。原始属性为 <code>id/Easting/Northing</code>。原格网 EPSG:27700 以米计，重投影核对经纬度一致至 6×10⁻⁹ 度。与 435 条有效道路中心线比较，每泵到最近线段的距离约 0.20–16.09 米，到最近死亡地点约 5.84–146.19 米。这些是数字化图层间的距离。全表见 <a href="../data/water/pump_audit.csv">pump_audit.csv</a>。</p>
+<p>复核 Phase 5C.2 的证据。1855 年出版 Map 1 的 PUMP 标记位于 Broad Street／Cambridge Street 交会处附近，后续版本有位置修正。SnowData <strong>ID 9</strong> 坐标约 529395.671、181026.285；转换后位于史料所述路口附近，距现纪念泵位置参照约 3.8 米，第二近数据点约 205.4 米。配合原图与历史考证可以辨认标签，现代纪念标记不能校定历史泵的精确原位。其余 12 座按原编号和相对格网方位，历史名称仍待核。 <a href="https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b">Wellcome 原图</a> · <a href="https://iiif.wellcomecollection.org/image/L0063431/full/1200,/0/default.jpg">IIIF 原图备选</a> · <a href="https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_f.html">UCLA 原图与修正版</a> · <a href="https://blogs.lshtm.ac.uk/johnsnowsociety/files/2020/07/broad-sheet-2015.pdf#page=2">John Snow Society 位置考证</a> · <a href="https://www.openstreetmap.org/node/5718464949">现代参照</a></p>
+<h2 id="_2">方法与结果</h2>
+<h3 id="_3">距离</h3>
+<p>EPSG:27700 平面欧氏距离。对 317 个地点分别计算至 13 泵，矩阵共 <strong>4,121</strong> 个值。最近与次近按数值排序，最小值的 10⁻⁸ 米容差内以较小源 ID 优先，再从余下泵中选次近。本次无最近等距点。均值按逐地点或按 Count 加权；人数加权中位数等同将距离按 Count 重复后的中位数。</p>
+<div aria-label="文档表格，可横向滚动" class="reading-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">基准</th>
+<th scope="col" style="text-align: right;">地点平均（m）</th>
+<th scope="col" style="text-align: right;">地点中位（m）</th>
+<th scope="col" style="text-align: right;">Count 加权平均（m）</th>
+<th scope="col" style="text-align: right;">Count 加权中位（m）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>几何最近泵</td>
+<td style="text-align: right;">98.23</td>
+<td style="text-align: right;">95.06</td>
+<td style="text-align: right;">93.93</td>
+<td style="text-align: right;">93.26</td>
+</tr>
+<tr>
+<td>Broad Street 9 号</td>
+<td style="text-align: right;">134.66</td>
+<td style="text-align: right;">129.86</td>
+<td style="text-align: right;">123.46</td>
+<td style="text-align: right;">116.93</td>
+</tr>
+</tbody>
+</table></div>
+<p>按最近泵归属合计 <strong>317／573</strong>。Broad Street 对应 <strong>178 个地点（56.15%）、351 例（61.26%）</strong>，为当前数据中归属最多的泵。5 号泵虽有有效几何分区，但没有死亡地点以它为最近泵。13 泵细项见 <a href="../data/water/pump_statistics.csv">pump_statistics.csv</a>，包含至各泵的全量四项距离汇总、最近邻地点与记录死亡占比及 Voronoi 面积。</p>
+<h3 id="_4">缓冲</h3>
+<p>最近泵距离第 25／50／75／90 百分位为 <strong>66.70／95.06／122.75／155.71 米</strong>，向最近 25 米取整得到 <strong>75／100／125／150 米</strong>。13 泵之间距离约 86.53–800.35 米，中位 406.65 米；研究窗 700×850 米。这组半径既可表现局部单泵邻近，也能观察逐步扩大的联合覆盖与跨泵重叠。旧版最大档未直接套用。</p>
+<p>闭区间 d≤r，数值容差 10⁻⁸ 米。渲染圆每象限 32 段，统计按解析距离。联合含任一泵，每条地点记录最多计一次，重叠为至少两泵。所有比率分母为 317 和 573。原版控件未提供缓冲透明度滑块，本版使用固定低不透明度，便于与 KDE 对照。</p>
+<div aria-label="文档表格，可横向滚动" class="reading-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">半径（m）</th>
+<th scope="col" style="text-align: right;">13 泵联合 地点／例</th>
+<th scope="col" style="text-align: right;">重叠 地点／例</th>
+<th scope="col" style="text-align: right;">范围外 地点／例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>75</td>
+<td style="text-align: right;">99／195</td>
+<td style="text-align: right;">0／0</td>
+<td style="text-align: right;">218／378</td>
+</tr>
+<tr>
+<td>100</td>
+<td style="text-align: right;">170／320</td>
+<td style="text-align: right;">5／5</td>
+<td style="text-align: right;">147／253</td>
+</tr>
+<tr>
+<td>125</td>
+<td style="text-align: right;">243／465</td>
+<td style="text-align: right;">40／62</td>
+<td style="text-align: right;">74／108</td>
+</tr>
+<tr>
+<td>150</td>
+<td style="text-align: right;">281／514</td>
+<td style="text-align: right;">122／203</td>
+<td style="text-align: right;">36／59</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="voronoi">Voronoi</h3>
+<p>以有效的 13 个格网水泵点为发生点，用 Shapely 生成区域并裁剪。范围从 SnowData 死亡点和泵的外包框分别加 50 米，再向外对齐 25 米网格，EPSG:27700 边界为 <strong>[529100, 180600, 529800, 181450]</strong>，面积 <strong>595,000 m²</strong>。全量死亡地点均在窗口内。边界共线处允许拓扑共享，地点只按距离排序的决胜规则入一个分区。分析窗口与几何邻近不用于推断实际服务范围、沿街路线、取水、死亡率或因果。</p>
+<h2 id="_5">独立核验</h2>
+<ul>
+<li>参考脚本直接使用源点以 <code>math.hypot</code> 重算全部 4,121 个值，对照 CSV 和网页数组；核验最近与次近、Broad Street 距离、每泵归属、权重及等权／加权摘要。</li>
+<li>逐项核对四半径的 <strong>64 个</strong>单泵、联合、重叠或范围外统计及两口径比例。模拟了恰在 r 与稍超边界的点。</li>
+<li>读取实际发行格式 GeoJSON，独立逆投影并用 Shapely 验证 13 个合法单元、生成点、覆盖、面积和所有地点的最近归属。回投影后的矩形对称差约 <strong>2.1823 m²</strong>（约 0.00037%），本地米制构建检查误差低于 0.001 m²；分开报告，避免把坐标转换及直边重连差异当成缺失区域。还核对四份联合缓冲几何与单泵圆的求并。</li>
+<li>复现方式为 <code>python -B scripts/build_water.py</code>，验证用 <code>python -X utf8 -B tests/verify-water.py</code>。</li>
+</ul>
+<h2 id="_6">联动与实际浏览器验收</h2>
+<p>右栏新增 “供水设施空间分析” 一组，包含目标泵与定位、目标/最近泵距离色阶、单泵/联合缓冲四档、Voronoi、归属地点高亮及提示。点位详情增加目标、最近与次近泵的直线距离和差值。分区可从主地图悬停与点选；选泵会更新开启中的分区样式。章节里的原生可键盘操作的双条比较图点击后定位、开启分区并高亮归属点。现有 Count 和区域先决定可见点，供水分析样式随后适用；统计表与缓冲汇总保持全量。</p>
+<p>叠放顺序由下向上为 Voronoi、KDE、缓冲、选择边界、道路、死亡点和水泵。KDE 与缓冲不捕获普通点选；Voronoi 图层独立接受悬停与点击，绘制空间范围时回到绘制操作。沿用 Phase 5C.2 的字体、间距、颜色、Sticky 与窄屏规则。</p>
+<p>Edge 158.0.4370.45 经本地 HTTP 实测 <strong>1440×900、1366×768、390×844、360×800</strong>。每档定位全部 13 座、验死亡点距离和色阶、四档缓冲及联合统计、分区悬停（桌面）/点选、图表联动、KDE 叠加及缩放平移。点击 9 号图表且筛选 3–8 例时，56 个可见点中 <strong>40 个</strong>被高亮，图表全量仍显示 178／351。复测 1440 的 Sticky 启用和释放，窄屏无整页横向溢出。Phase 4C.3、5B 的点选、绘制和频数联动及 5C 的六种 KDE 叠加均通过原有浏览器回归。无资源失败、脚本异常或控制台错误。窄屏触控均为模拟。</p>
+<p>截图保留在内部测试记录中，公开版保留测试结果。</p>
+<h2 id="_7">文件、许可与待办</h2>
+<ul>
+<li>更新 <code>index.html</code>、<code>css/map.css</code> 和 <code>js/map.js</code>；新增 <code>js/water.js</code>。</li>
+<li>新增 <code>scripts/build_water.py</code>、<code>tests/verify-water.py</code> 与 <code>tests/phase-5d.mjs</code>。</li>
+<li>新增 <a href="water-methods.html">data/water 文件索引</a>，含距离矩阵、最近／次近、泵审计、按泵汇总、缓冲、分区和网页数据 JSON。SnowData 派生数据沿用 GPL-3，原创代码与现有第三方材料各自适用原许可。 <a href="https://cran.r-project.org/web/packages/SnowData/index.html">SnowData 上游</a></li>
+<li>开发前备份和哈希记录仅供本地核验，测试及截图也不加入发布包。未改原完整版、原始 SnowData 或 Phase 5C 的 KDE 文件。</li>
+<li>待解决为 12 座泵的历史名称及实际手机、其他浏览器验收。现有地图不具备个体取水路径或实际供水服务区数据。</li>
+</ul>
+<p><a href="../index.html">本地首页</a> · <a href="../index.html#water">供水设施章节</a> · <a href="../index.html#map-section">交互地图</a>。服务保持运行。未执行 Git 提交、推送、线上更新或 Phase 5E。</p>
+  </article>
+
+</main>
+</body>
+</html>

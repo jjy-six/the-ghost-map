@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 5D.1 · 文档编码修复与阅读页验收 | THE GHOST MAP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/map.css">
+<link rel="stylesheet" href="../css/reading.css">
+</head>
+<body>
+<header class="mast reading">
+  <a class="brand" href="../index.html">THE GHOST MAP</a>
+  <a href="../index.html#water">返回原网页章节</a>
+</header>
+<main class="reading">
+  <p class="eyebrow" lang="en">Water Infrastructure</p>
+  <p class="control-note">从主网页打开后，切回原标签页即可继续使用原地图状态。</p>
+  <article>
+<h1 id="phase-5d1">Phase 5D.1 · 文档编码修复与阅读页验收</h1>
+<p>核验日期为 2026 年 12 月 8 日。范围为公开版主网页及从空间分布和供水设施章节进入的方法、来源和报告。</p>
+<h2 id="_1">根本原因</h2>
+<p>原「方法、数据来源与复现」指向 <code>./data/water/README.md</code>。该文件为无 BOM 的 UTF-8，严格解码得到正常的「SnowData 供水设施空间分析」，没有替换字符。原始响应为 HTTP 200，<code>Content-Type: text/markdown</code>，未声明 <code>charset</code>。在中文环境中，Edge 158 实测以 GBK 解码，显示「渚涙按璁炬柦…」等乱码，同时直接显示 Markdown 标记。乱码发生在浏览器解码阶段，原文无需恢复或转码。</p>
+<p>换为 HTTP 200、<code>Content-Type: text/html</code> 的阅读页后，即使服务端仍未附加 <code>charset</code>，头部的 <code>&lt;meta charset="UTF-8"&gt;</code> 也使 Edge 实际采用 UTF-8。阅读页复用站点的纸色、字体和边框。原 Markdown、分析结果、数据及地图 JavaScript 保持原样。</p>
+<h2 id="_2">修改与链接检查</h2>
+<div aria-label="文档表格，可横向滚动" class="reading-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">路径</th>
+<th scope="col">变动和检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../index.html">index.html</a></td>
+<td>Water Infrastructure 和 Spatial Distribution 的两个 Markdown 入口均改为相对 HTML 链接</td>
+</tr>
+<tr>
+<td><a href="water-methods.html">water-methods.html</a></td>
+<td>供水数据文件索引、水泵名称证据、13 泵距离、四档缓冲、Voronoi、数据许可、统计口径和复现</td>
+</tr>
+<tr>
+<td><a href="water-analysis-report.html">water-analysis-report.html</a></td>
+<td>完整 Phase 5D 分析及测试报告，保留四个本地截图链接</td>
+</tr>
+<tr>
+<td><a href="snowdata-sources.html">snowdata-sources.html</a></td>
+<td>数据来源、许可、坐标系及馆藏出处</td>
+</tr>
+<tr>
+<td><a href="kde-methods.html">kde-methods.html</a></td>
+<td>KDE 来源与复现</td>
+</tr>
+<tr>
+<td><a href="../css/reading.css">reading.css</a></td>
+<td>阅读版样式，超宽表格可在表格容器内滚动</td>
+</tr>
+<tr>
+<td><a href="../scripts/render_reading_pages.py">render_reading_pages.py</a></td>
+<td>由原 Markdown 生成静态 HTML，并转换阅读页之间的相对链接；依赖 Python Markdown 和 Beautiful Soup</td>
+</tr>
+<tr>
+<td><a href="document-encoding-report.html">document-encoding-report.html</a></td>
+<td>本报告的浏览器阅读页</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个内容页中的内部链接逐一请求均为 HTTP 200，包括 CSV、GPL-3 全文、转换脚本、Phase 5D 截图及主站返回链接。主站审计找到两个直达 Markdown 的方法入口，现均已替换。历史报告中的本地绝对网址只在 HTML 副本中转换为相对路径。报告截图目前由本地服务器提供，今后若单独发布报告 HTML，仍需一并提供其引用的截图。</p>
+<p>外链检查中 CRAN 页面、手册和源包、UCLA、John Snow Society PDF 和 SPDX 返回 200。OpenStreetMap 的 HEAD 超时，Edge 实际打开节点页面返回 200。Wellcome IIIF 的 HEAD 返回 403，实际打开图像返回 200。Wellcome 馆藏页面在本次 Edge 导航返回 202 且正文为空，独立网页检索确认条目仍存在并显示馆藏署名和 Public Domain Mark。保留原馆藏链接；这是本环境未通过的外部导航项。 <a href="https://wellcomecollection.org/works/uqa27qrt/images?id=scxxxa5b">Wellcome 馆藏条目</a></p>
+<h2 id="edge">Edge 验收</h2>
+<div aria-label="文档表格，可横向滚动" class="reading-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">范围</th>
+<th scope="col">视口</th>
+<th scope="col">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四个内容阅读页</td>
+<td>1440、390、360 px</td>
+<td>实际编码 UTF-8；中文标题、段落、表格可读；供水表格 8 行、<code>d≤r</code>、<code>595000 m²</code> 和复现脚本名核对通过；无页面级横向溢出</td>
+</tr>
+<tr>
+<td>供水章节入口及返回</td>
+<td>1440、390、360 px</td>
+<td>点击后打开新标签页；关闭后原页仍在 <code>#water</code>，原地图控件状态保留。阅读页另有返回主站章节的相对链接</td>
+</tr>
+<tr>
+<td>Phase 5B</td>
+<td>1440×900、1366×768、390×844、360×800</td>
+<td>筛选、矩形及多边形、点型切换、频数联动、空结果及恢复通过</td>
+</tr>
+<tr>
+<td>Phase 5C</td>
+<td>1440×900、390×844、360×800</td>
+<td>六种 KDE 叠加、可见性、透明度、平移缩放和筛选保留通过，脚本报告无失败请求及控制台错误</td>
+</tr>
+<tr>
+<td>Phase 5D</td>
+<td>1440×900、1366×768、390×844、360×800</td>
+<td>13 泵定位、距离详情与色阶、四档缓冲、联合覆盖、Voronoi、高亮、图表、KDE 叠加和平移缩放通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>窄屏使用 Edge 模拟。沿用本地 8765 服务。</p>
+  </article>
+
+</main>
+</body>
+</html>

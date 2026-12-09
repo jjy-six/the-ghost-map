@@ -1,0 +1,193 @@
+{
+  "source_sha256": "4cf923178af8e2b5de9a88e1643e5e360e593badb6a32de8f3bf258750dd3221",
+  "input_crs": "EPSG:27700",
+  "web_crs": "EPSG:3857",
+  "weight_totals": {
+    "locations": 317,
+    "deaths": 573
+  },
+  "point_bounds": [
+    529160.568202834,
+    180724.534796764,
+    529694.326355357,
+    181307.592876517
+  ],
+  "study_bounds": [
+    529080.0,
+    180640.0,
+    529775.0,
+    181390.0
+  ],
+  "compute_bounds": [
+    528680.0,
+    180240.0,
+    530175.0,
+    181790.0
+  ],
+  "web_bounds_3857": [
+    -15736.98333008186,
+    6711970.649146208,
+    -14592.064974401797,
+    6713204.716076413
+  ],
+  "web_bounds_latlon": [
+    [
+      51.50979395655838,
+      -0.14136772651346657
+    ],
+    [
+      51.51669303113498,
+      -0.13108274993370267
+    ]
+  ],
+  "web_pixels": [
+    229,
+    247
+  ],
+  "grid_m": 5,
+  "fine_grid_m": 2.5,
+  "padding_m": 400,
+  "study_margin_m": 80,
+  "bandwidths_m": [
+    20,
+    40,
+    80
+  ],
+  "default_m": 40,
+  "scott_m": 40.21337200706612,
+  "nearest_quantiles_m": [
+    5.7500793708309725,
+    7.763177378170413,
+    19.407781875319014
+  ],
+  "operation": "Inverse of British National Grid + OSGB36 to WGS 84 (6) + axis order change (2D)",
+  "projection_pipeline": "proj=pipeline step inv proj=tmerc lat_0=49 lon_0=-2 k=0.9996012717 x_0=400000 y_0=-100000 ellps=airy step proj=push v_3 step proj=cart ellps=airy step proj=helmert x=446.448 y=-125.157 z=542.06 rx=0.15 ry=0.247 rz=0.842 s=-20.489 convention=position_vector step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+  "display_ceiling": {
+    "locations": 6200.0,
+    "deaths": 16700.0
+  },
+  "results": {
+    "locations_20": {
+      "mode": "locations",
+      "bandwidth_m": 20,
+      "peak_xy": [
+        529442.5,
+        180987.5
+      ],
+      "peak": 6166.999817552667,
+      "components": 3,
+      "high_area_m2": 30475,
+      "integral": 316.99999999999994,
+      "study_integral": 316.99991045498507,
+      "fine_peak_shift_m": 1.7677669529663689,
+      "fine_peak_relative_change": 0.0017813820451861861,
+      "peak_shift_vs_40_m": 15.811388300841896,
+      "high_overlap_vs_40": 0.4674747474747475,
+      "image": "locations_20.webp"
+    },
+    "deaths_20": {
+      "mode": "deaths",
+      "bandwidth_m": 20,
+      "peak_xy": [
+        529387.5,
+        181017.5
+      ],
+      "peak": 16626.341174271824,
+      "components": 1,
+      "high_area_m2": 12900,
+      "integral": 572.9999999999999,
+      "study_integral": 572.9998831729918,
+      "fine_peak_shift_m": 1.7677669529663689,
+      "fine_peak_relative_change": 0.0006975047671806678,
+      "peak_shift_vs_40_m": 20.615528128088304,
+      "high_overlap_vs_40": 0.2977495672244662,
+      "image": "deaths_20.webp"
+    },
+    "locations_40": {
+      "mode": "locations",
+      "bandwidth_m": 40,
+      "peak_xy": [
+        529427.5,
+        180992.5
+      ],
+      "peak": 4114.9486445336615,
+      "components": 1,
+      "high_area_m2": 60325,
+      "integral": 316.99999999999994,
+      "study_integral": 316.8519477483185,
+      "fine_peak_shift_m": 1.7677669529663689,
+      "fine_peak_relative_change": 0.00011828474617225915,
+      "peak_shift_vs_40_m": 0.0,
+      "high_overlap_vs_40": 1.0,
+      "image": "locations_40.webp"
+    },
+    "deaths_40": {
+      "mode": "deaths",
+      "bandwidth_m": 40,
+      "peak_xy": [
+        529407.5,
+        181012.5
+      ],
+      "peak": 9051.87511366088,
+      "components": 1,
+      "high_area_m2": 43325,
+      "integral": 572.9999999999999,
+      "study_integral": 572.7955766979785,
+      "fine_peak_shift_m": 1.7677669529663689,
+      "fine_peak_relative_change": 0.0005430534238619611,
+      "peak_shift_vs_40_m": 0.0,
+      "high_overlap_vs_40": 1.0,
+      "image": "deaths_40.webp"
+    },
+    "locations_80": {
+      "mode": "locations",
+      "bandwidth_m": 80,
+      "peak_xy": [
+        529427.5,
+        181017.5
+      ],
+      "peak": 2819.8202479495267,
+      "components": 1,
+      "high_area_m2": 82400,
+      "integral": 316.9999999943547,
+      "study_integral": 313.4179318930064,
+      "fine_peak_shift_m": 1.7677669529663689,
+      "fine_peak_relative_change": 7.743385339442632e-05,
+      "peak_shift_vs_40_m": 25.0,
+      "high_overlap_vs_40": 0.718025880228709,
+      "image": "locations_80.webp"
+    },
+    "deaths_80": {
+      "mode": "deaths",
+      "bandwidth_m": 80,
+      "peak_xy": [
+        529422.5,
+        181022.5
+      ],
+      "peak": 5750.754147330102,
+      "components": 1,
+      "high_area_m2": 70350,
+      "integral": 572.9999999922106,
+      "study_integral": 567.8599282944123,
+      "fine_peak_shift_m": 1.7677669529663689,
+      "fine_peak_relative_change": 0.00010115947185940222,
+      "peak_shift_vs_40_m": 18.027756377319946,
+      "high_overlap_vs_40": 0.6158493248045487,
+      "image": "deaths_80.webp"
+    }
+  },
+  "comparisons": {
+    "20": {
+      "peak_separation_m": 62.64982043070834,
+      "high_overlap": 0.40372168284789645
+    },
+    "40": {
+      "peak_separation_m": 28.284271247461902,
+      "high_overlap": 0.7167701863354037
+    },
+    "80": {
+      "peak_separation_m": 7.0710678118654755,
+      "high_overlap": 0.8537621359223301
+    }
+  }
+}
